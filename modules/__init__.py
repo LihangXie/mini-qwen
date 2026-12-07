@@ -1,0 +1,1 @@
+"""Educational architecture exercises."""
