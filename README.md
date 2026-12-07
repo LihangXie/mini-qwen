@@ -3,15 +3,14 @@
 A from-scratch learning repository for the evolution of Qwen's language-model architecture.
 Independent educational project; not affiliated with Qwen or Alibaba.
 
-目标：从最小 decoder-only Transformer 出发，逐步实现 Qwen 主要架构变化。
+目标：直接从 Qwen1 的 decoder-only 架构出发，逐步实现 Qwen 主要架构变化。不单独实现传统 Transformer 或 Encoder。
 只做小张量、随机权重、CPU 可运行的参考实现。不追求真实训练、原版权重兼容、生产推理或性能优化。
 
 ## Architecture roadmap
 
 | Stage | Architecture focus | Exercises |
 |---|---|---|
-| 0 — Transformer | Causal MHA, embedding, FFN, LayerNorm, residual | attention, embedding, ffn, normalization, residual |
-| 1 — Qwen1 | RoPE, pre-RMSNorm, SwiGLU, QKV bias | rope, normalization, ffn |
+| 1 — Qwen1 | RoPE, pre-RMSNorm, SwiGLU, QKV bias | attention, rope, normalization, ffn |
 | 2 — Qwen1.5 / Qwen2 / 2.5 | GQA becomes standard in Qwen2; sparse MoE variants; optional weight tying | attention, kv_cache, moe, embedding |
 | 3 — Qwen3 | QK-Norm, remove QKV bias; routed MoE without shared experts | normalization, attention, moe |
 | 4 — Qwen3-Next | 3:1 GDN / gated full attention, sparse MoE, zero-centered RMSNorm, MTP | gdn, attention, normalization, moe, mtp |
@@ -30,8 +29,7 @@ Qwen4 exercises are **inspired prototypes**, not exact reproductions. The offici
 
 ## Study rules
 
-- [ ] Build the baseline decoder and verify causal masking.
-- [ ] Replace LayerNorm / FFN / positional encoding with Qwen1-style modules.
+- [ ] Implement Qwen1 MHA, RoPE, RMSNorm, and SwiGLU; assemble a causal decoder and verify masking.
 - [ ] Implement GQA and compare cached decoding with full-sequence decoding.
 - [ ] Implement top-k MoE, then QK-Norm and bias-free QKV.
 - [ ] Implement GDN sequential recurrence, then hybrid layers and MTP.
