@@ -3,8 +3,8 @@
 from torch import Tensor, nn
 
 
-VOCAB_SIZE = 1024
-HIDDEN_SIZE = 128
+VOCAB_SIZE = 4096
+HIDDEN_SIZE = 1024
 INIT_STD = 0.002
 
 
