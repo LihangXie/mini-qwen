@@ -29,16 +29,17 @@ Qwen4 exercises are **inspired prototypes**, not exact reproductions. The offici
 
 ## Study rules
 
-- [ ] Implement Qwen1 MHA, RoPE, RMSNorm, and SwiGLU; assemble a causal decoder and verify masking.
-- [ ] Implement GQA and compare cached decoding with full-sequence decoding.
-- [ ] Implement top-k MoE, then QK-Norm and bias-free QKV.
+- [x] Implement Qwen1 MHA, RoPE, RMSNorm, and SwiGLU; assemble a causal decoder and verify masking.
+- [x] Implement GQA, top-k MoE, QK-Norm, and bias-free QKV.
+- [ ] Compare cached decoding with full-sequence decoding.
 - [ ] Implement GDN sequential recurrence, then hybrid layers and MTP.
 - [ ] Explore block-sparse attention, gated residual streams, and n-gram lookup.
 
 Keep modules explicit and readable; use PyTorch tensor primitives instead of importing ready-made Transformer model classes.
 For each exercise document input/output shapes and add a small deterministic test.
 Suggested initial dimensions: batch=2, sequence=8, hidden=32, heads=4, KV heads=2, vocabulary=64.
-All architecture files are currently TODO scaffolds.
+Qwen1–Qwen3-style forward propagation is implemented. KV-cache equivalence and later architecture exercises remain TODO.
+The educational baseline intentionally uses bias-free attention, tied embedding/LM head weights, and a configurable RoPE base (currently 50000); it is not a checkpoint-compatible Qwen1 reproduction.
 
 ## Local setup
 
@@ -46,10 +47,13 @@ All architecture files are currently TODO scaffolds.
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest
+python -m unittest discover -s tests -v
+python demo.py
 ```
 
-Tests are to be written alongside exercises; no model correctness tests exist yet.
+The CPU smoke demo runs byte-level BPE, embedding, four decoder layers, final RMSNorm, LM head, greedy decoding and byte reconstruction with random weights. It does not produce meaningful language.
+
+The tests cover BPE round-trip, RoPE norm preservation, residual identity, parameter count, weight tying, logits shape and causal prefix invariance.
 
 ## Primary references
 
